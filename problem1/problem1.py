@@ -24,14 +24,14 @@ def join_hash(R1, R2):
 
     return result_tuples
 
-R1 = load_R("problem1_hash_join/R1.txt")
-R2 = load_R("R2.txt")
+R1 = load_R("problem1/problem1_hash_join/R1.txt")
+R2 = load_R("problem1/problem1_hash_join/R2.txt")
 
 results = join_hash(R1,R2)
-with open("problem1-results.txt", "w", encoding="utf-8") as f:
+with open("problem1/problem1-results.txt", "w", encoding="utf-8") as f:
+    f.write(f"Length of the result: {len(results)} tuples\n\n")
     for result in results:
         string_result = f"({result[0]}, {result[1]}, {result[2]})\n"
         f.write(string_result)
 print(f"Length of the result: {len(results)} tuples")
-# print(results)
 
