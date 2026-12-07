@@ -24,7 +24,7 @@ def join_hash(R1, R2):
 
     return result_tuples
 
-R1 = load_R("R1.txt")
+R1 = load_R("problem1_hash_join/R1.txt")
 R2 = load_R("R2.txt")
 
 results = join_hash(R1,R2)
