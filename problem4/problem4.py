@@ -68,4 +68,12 @@ def line_join_naive(query):
 
 def driver():
     # code goes here
-    # start time, end time
+    # start time
+    # line_join_yannakakis()
+    # end time
+    # y_time_passed = start time - end time
+    # star time
+    # line_join_naive()
+    # end time
+    # n_time_passed = start time - end time
+    # write results to file
