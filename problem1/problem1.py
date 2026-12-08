@@ -17,10 +17,11 @@ def join_hash(R1, R2):
             map[b] = []
         map[b].append(c)
 
-    for (a, b) in R1:
+    for row in R1:
+        b = row[-1]
         if b in map:
             for c in map[b]:
-                result_tuples.append( (a, b, c) )
+                result_tuples.append(row + (c,))
 
     return result_tuples
 
