@@ -3,7 +3,6 @@ import copy
 
 # ------------------------------------------------------------------ utilities
 
-
 def load_R(fileName):
     tuples = []
     with open(fileName) as f:
@@ -103,16 +102,6 @@ def join_hash(R1, R2):
                 result_tuples.append(row + (c,))
 
     return result_tuples
-
-
-# def log_size(label, rel, trace=None):
-#     # Record the size of an intermediate relation and hand it straight back,
-#     # so this can wrap any expression in place. trace=None is a no-op, which
-#     # keeps the timed runs free of measurement overhead.
-#     if trace is not None:
-#         trace.append((label, len(rel)))
-#     return rel
-
 
 # ------------------------------------------------------------------ ghw algorithm
 
