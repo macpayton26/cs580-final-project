@@ -176,3 +176,81 @@ with open("problem7/problem7-results.txt", "a", encoding="utf-8") as f:
     f.write(f"Run at {datetime.datetime.now():%Y-%m-%d %H:%M:%S}\n")
     f.write(text + "\n")
     f.write("-" * 40 + "\n")
+
+
+# -------------------------------------------------------------------------------------------------
+# Fractional Hypertree Join
+
+def fractional_hypertree_join(query):
+    # First 3 relations form a cycle/triangle, so separate that from the rest of the relations chains off the cycle
+    R1, R2, R3 = query[:3]
+    tail = query[3:]
+
+    # Remove rows that can't join all the way through R10.
+    for i in range(len(tail) - 2, -1, -1):
+        tail[i] = semijoin_backward(tail[i], tail[i + 1])
+
+    filtered_A3 = set()
+    for a3, a4 in tail[0]:
+        filtered_A3.add(a3)
+
+    # Prepare R2 for lookups during the triangle join
+    # R2 map keyed by A2, used with A2 from R1 to find candidate A3 values and their counts.
+    map_R2 = {}
+    for a2, a3 in R2:
+        if a3 in filtered_A3:
+            if a2 not in map_R2:
+                map_R2[a2] = {}
+            map_R2[a2][a3] = map_R2[a2].get(a3, 0) + 1
+
+    # Prepare R3 for lookups during the triangle join
+    # R3 map keyed by A1, used with A1 from R1 to find candidate A3 values and their counts.
+    map_R3 = {}
+    for a1, a3 in R3:
+        if a3 in filtered_A3:
+            if a1 not in map_R3:
+                map_R3[a1] = {}
+            map_R3[a1][a3] = map_R3[a1].get(a3, 0) + 1
+
+    # Count each (A1, A2) pair in R1.
+    # Do this so it is known how many duplicates exist later on
+    counts_R1 = {}
+    for row in R1:
+        counts_R1[row] = counts_R1.get(row, 0) + 1
+
+    # Find triples that satisfy R1, R2, and R3.
+    result = []
+    for (a1, a2), count_R1 in counts_R1.items():
+        if a2 not in map_R2 or a1 not in map_R3:
+            continue
+    
+        r2_a3_counts = map_R2[a2]
+        r3_a3_counts = map_R3[a1]
+    
+        candidate_a3_counts = r2_a3_counts
+        other_a3_counts = r3_a3_counts
+        
+        if len(candidate_a3_counts) > len(other_a3_counts):
+            candidate_a3_counts, other_a3_counts = other_a3_counts, candidate_a3_counts
+        
+        for a3, candidate_count in candidate_a3_counts.items():
+            if a3 in other_a3_counts:
+                copies = count_R1 * candidate_count * other_a3_counts[a3]
+                for _ in range(copies):
+                    result.append((a1, a2, a3))
+
+    # Extend the triples through R4, R5, ..., R10.
+    for right in tail:
+        result = join_hash(result, right)
+
+    return result
+
+query = list(full_query)
+iterations = 10
+
+start = datetime.datetime.now()
+for _ in range(iterations):
+    rows = fractional_hypertree_join(query)
+elapsed = (datetime.datetime.now() - start).total_seconds() / iterations
+
+print(f"{len(rows)} rows, {elapsed} seconds per run")
