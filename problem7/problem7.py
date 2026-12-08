@@ -185,7 +185,7 @@ def fractional_hypertree_join(query):
 # -------------------------------------------------- driver
 
 query = list(full_query)
-iterations = 10
+iterations = 1000
 
 start_time_ghw = datetime.datetime.now()
 for _ in range(iterations):
