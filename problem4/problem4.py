@@ -56,3 +56,16 @@ def line_join_yannakakis(query):
     result = query[0]
     for i in range(1, n - 1):
         result = join_hash(result, query[i])
+
+def line_join_naive(query):
+    n = len(query)
+
+    result = query[0]
+    for i in range(1, n - 1):
+        result = join_hash(result, query[i])
+
+    return result
+
+def driver():
+    # code goes here
+    # start time, end time
