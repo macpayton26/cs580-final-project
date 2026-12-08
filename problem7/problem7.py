@@ -95,7 +95,6 @@ def ghw_join(query, trace=None):
 
     return result
 
-
 # ----------------------------------------------------------------- input data
 
 DATA = "problem7/problem7_triangle_tail"
@@ -109,10 +108,11 @@ def measure(query, iterations):
     trace = []
     out = ghw_join(query, trace)
 
-    start = datetime.datetime.now()
+    start_time_ghw = datetime.datetime.now()
     for _ in range(iterations):
         ghw_join(query)
-    elapsed = (datetime.datetime.now() - start).total_seconds() / iterations
+    end_time_ghw = datetime.datetime.now()
+    elapsed = (end_time_ghw - start_time_ghw).total_seconds() / iterations
 
     return out, trace, elapsed
 
