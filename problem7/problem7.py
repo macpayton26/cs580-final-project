@@ -87,7 +87,7 @@ def ghw_join(query):
 
     # Phase 3: cascade of joins. After the semijoin passes every bag is
     # globally consistent, so these partials stay bounded by |OUT|.
-
+    result = bags[0]
     for i in range(1, n):
         result = join_hash(result, bags[i])
 
@@ -191,8 +191,8 @@ start_time_ghw = datetime.datetime.now()
 for _ in range(iterations):
     ghw_result = ghw_join(query)
 end_time_ghw = datetime.datetime.now()
-elapsed_ghw = (end_time_ghw - start_time_ghw).total_seconds / iterations
-print(f"GHW:{len(ghw_result)} rows, {elapsed_ghw} seconds per run")
+elapsed_ghw = (end_time_ghw - start_time_ghw).total_seconds() / iterations
+print(f"GHW: {len(ghw_result)} rows, {elapsed_ghw} seconds per run")
 
 start = datetime.datetime.now()
 for _ in range(iterations):
