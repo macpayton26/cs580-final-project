@@ -43,3 +43,13 @@ Yannakakis time: 0.005634 seconds
 Naive time: 0.988603 seconds
 Results are equal: True
 ----------------------------------------
+Iterations: 100
+Yannakakis time: 0.006206 seconds
+Naive time: 0.986687 seconds
+Results are equal: True
+----------------------------------------
+Iterations: 100
+Yannakakis time: 0.006710 seconds
+Naive time: 0.986980 seconds
+Results are equal: True
+----------------------------------------
