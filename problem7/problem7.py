@@ -259,12 +259,14 @@ print(f"GHW: {len(ghw_result)} rows, {elapsed_ghw} seconds per run")
 
 start = datetime.datetime.now()
 for _ in range(iterations):
-    rows = fractional_hypertree_join(query)
+    fhw_rows = fractional_hypertree_join(query)
 elapsed = (datetime.datetime.now() - start).total_seconds() / iterations
-print(f"FHW: {len(rows)} rows, {elapsed} seconds per run")
+print(f"FHW: {len(fhw_rows)} rows, {elapsed} seconds per run")
 
 start = datetime.datetime.now()
 for _ in range(1):
-    rows = generic_join(copy.deepcopy(full_query))
+    gen_rows = generic_join(copy.deepcopy(full_query))
 elapsed = (datetime.datetime.now() - start).total_seconds() 
-print(f"GenericJoin: {len(rows)} rows, {elapsed} seconds per run")
+print(f"GenericJoin: {len(gen_rows)} rows, {elapsed} seconds per run")
+
+print((ghw_result == fhw_rows) and (ghw_result == gen_rows))
