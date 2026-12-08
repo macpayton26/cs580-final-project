@@ -1,0 +1,45 @@
+Iterations: 1
+Yannakakis time: 0.007931 seconds
+Naive time: 1.116636 seconds
+Results are equal: True
+----------------------------------------
+Iterations: 1
+Yannakakis time: 0.006731 seconds
+Naive time: 1.171924 seconds
+Results are equal: True
+----------------------------------------
+Iterations: 1
+Yannakakis time: 0.007407 seconds
+Naive time: 1.177224 seconds
+Results are equal: True
+----------------------------------------
+Iterations: 1
+Yannakakis time: 0.006739 seconds
+Naive time: 1.086883 seconds
+Results are equal: True
+----------------------------------------
+Iterations: 10
+Yannakakis time: 0.005751 seconds
+Naive time: 1.086115 seconds
+Results are equal: True
+----------------------------------------
+Iterations: 10
+Yannakakis time: 0.005589 seconds
+Naive time: 1.021185 seconds
+Results are equal: True
+----------------------------------------
+Iterations: 10
+Yannakakis time: 0.006356 seconds
+Naive time: 1.033423 seconds
+Results are equal: True
+----------------------------------------
+Iterations: 10
+Yannakakis time: 0.006041 seconds
+Naive time: 1.054019 seconds
+Results are equal: True
+----------------------------------------
+Iterations: 100
+Yannakakis time: 0.005634 seconds
+Naive time: 0.988603 seconds
+Results are equal: True
+----------------------------------------

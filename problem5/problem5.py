@@ -86,7 +86,7 @@ query = (R1, R2, R3, R4)
 
 import datetime
 
-iterations = 10000
+iterations = 100
 start_time_yan = datetime.datetime.now()
 for n in range(0, iterations):
     results_yan = line_join_yannakakis(query)
@@ -102,3 +102,10 @@ naive_elapsed = (end_time_naive - start_time_naive).total_seconds() / iterations
 print(yan_elapsed)
 print(naive_elapsed)
 print(results_yan == results_n)
+
+with open("problem5/problem5-results.txt", "a", encoding="utf-8") as f:
+    f.write(f"Iterations: {iterations}\n")
+    f.write(f"Yannakakis time: {yan_elapsed:.6f} seconds\n")
+    f.write(f"Naive time: {naive_elapsed:.6f} seconds\n")
+    f.write(f"Results are equal: {results_yan == results_n}\n")
+    f.write("-" * 40 + "\n")
