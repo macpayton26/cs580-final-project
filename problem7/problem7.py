@@ -62,13 +62,13 @@ def triangle_bag(R1, R2, R3, R4, trace=None):
     A3_R4 = {a3 for (a3, a4) in R4}
 
     # the width-2 step: at most N^2 tuples, and the only superlinear work
-    R1R2 = log_size("R1 join R2 (pre-filter)", join_hash(R1, R2), trace)
+    R1R2 = join_hash(R1, R2)
 
     bag = []
     for (a1, a2, a3) in R1R2:
         if (a1, a3) in R3_set and a3 in A3_R4:  # O(1) checks
             bag.append((a1, a2, a3))
-    return log_size("bag v1 (triangle)", bag, trace)
+    return bag
 
 
 def ghw_join(query):
@@ -192,10 +192,11 @@ for _ in range(iterations):
     ghw_result = ghw_join(query)
 end_time_ghw = datetime.datetime.now()
 elapsed_ghw = (end_time_ghw - start_time_ghw).total_seconds / iterations
+print(f"GHW:{len(ghw_result)} rows, {elapsed_ghw} seconds per run")
 
 start = datetime.datetime.now()
 for _ in range(iterations):
     rows = fractional_hypertree_join(query)
 elapsed = (datetime.datetime.now() - start).total_seconds() / iterations
 
-print(f"{len(rows)} rows, {elapsed} seconds per run")
+print(f"FHW: {len(rows)} rows, {elapsed} seconds per run")
