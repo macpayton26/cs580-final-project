@@ -46,34 +46,59 @@ def semijoin_backward(left, right):
     return result
 
 def line_join_yannakakis(query):
+    query = list(query)  # copy so the caller's relations aren't mutated
     n = len(query)
 
-    for i in range(0, n-2):
-        query[i] = semijoin_forward(query[i], query[i+1])
-    for i in range(n-1, -1, -1):
-        query[i] = semijoin_backward(query[i-1], query[i])
+    for i in range(0, n - 1):
+        query[i + 1] = semijoin_forward(query[i], query[i + 1])
+    for i in range(n - 1, 0, -1):
+        query[i - 1] = semijoin_backward(query[i - 1], query[i])
 
     result = query[0]
-    for i in range(1, n - 1):
+    for i in range(1, n):
         result = join_hash(result, query[i])
+
+    return result
 
 def line_join_naive(query):
     n = len(query)
 
     result = query[0]
-    for i in range(1, n - 1):
+    for i in range(1, n):
         result = join_hash(result, query[i])
 
     return result
 
-def driver():
-    # code goes here
-    # start time
-    # line_join_yannakakis()
-    # end time
-    # y_time_passed = start time - end time
-    # star time
-    # line_join_naive()
-    # end time
-    # n_time_passed = start time - end time
-    # write results to file
+def load_R(fileName):
+    tuples = []
+    with open(fileName) as f:
+        for line in f:
+            parts = line.split()
+            if len(parts) == 2:
+                tuples.append((int(parts[0]), int(parts[1])))
+    return tuples
+
+R1 = load_R("problem4/problem4_random_4line/R1.txt")
+R2 = load_R("problem4/problem4_random_4line/R2.txt")
+R3 = load_R("problem4/problem4_random_4line/R3.txt")
+R4 = load_R("problem4/problem4_random_4line/R4.txt")
+query = (R1, R2, R3, R4)
+
+import datetime
+
+iterations = 10000
+start_time_yan = datetime.datetime.now()
+for n in range(0, iterations):
+    results_yan = line_join_yannakakis(query)
+end_time_yan = datetime.datetime.now()
+yan_elapsed = (end_time_yan - start_time_yan).total_seconds() / iterations
+
+start_time_naive = datetime.datetime.now()
+for n in range(0, iterations):
+    results_n = line_join_naive(query)
+end_time_naive = datetime.datetime.now()
+naive_elapsed = (end_time_naive - start_time_naive).total_seconds() / iterations
+
+print(yan_elapsed)
+print(naive_elapsed)
+print(results_yan == results_n)
