@@ -264,7 +264,7 @@ elapsed = (datetime.datetime.now() - start).total_seconds() / iterations
 print(f"FHW: {len(rows)} rows, {elapsed} seconds per run")
 
 start = datetime.datetime.now()
-for _ in range(iterations):
-    rows = generic_join(generic_join(copy.deepcopy(full_query)))
-elapsed = (datetime.datetime.now() - start).total_seconds() / iterations
+for _ in range(1):
+    rows = generic_join(copy.deepcopy(full_query))
+elapsed = (datetime.datetime.now() - start).total_seconds() 
 print(f"GenericJoin: {len(rows)} rows, {elapsed} seconds per run")
