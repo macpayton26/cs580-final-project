@@ -1,6 +1,80 @@
 import datetime
+import copy
 
 # ------------------------------------------------------------------ utilities
+
+
+def load_R(fileName):
+    tuples = []
+    with open(fileName) as f:
+        for line in f:
+            parts = line.split()
+            if len(parts) == 2:
+                tuples.append((int(parts[0]), int(parts[1])))
+    return tuples
+
+
+def build_index(R):
+    d = {}
+    for i in range(len(R)):
+        x = R[i][0]
+        y = R[i][1]
+        if x not in d:
+            d[x] = set()
+        d[x].add(y)
+    return d
+
+
+def intersect(candidates):
+    smallest = 0
+    for i in range(1, len(candidates)):
+        if len(candidates[i]) < len(candidates[smallest]):
+            smallest = i
+
+    result = []
+    for x in candidates[smallest]:
+        ok = True
+        for i in range(len(candidates)):
+            if x not in candidates[i]:
+                ok = False
+        if ok:
+            result.append(x)
+    return result
+
+
+def candidates_for(level, t, d):
+    if level == 1:
+        return intersect([d[1], d[3]])
+    if level == 2:
+        return intersect([d[1][t[0]], d[2]])
+    if level == 3:
+        return intersect([d[2][t[1]], d[3][t[0]], d[4]])
+    if level == 10:
+        return d[10][t[8]]
+    return intersect([d[level][t[level - 2]], d[level + 1]])
+
+
+def extend(level, t, d, result):
+    if level == 11:                      
+        result.append(tuple(t))
+        return
+    cands = candidates_for(level, t, d)
+    for v in cands:
+        t.append(v)
+        extend(level + 1, t, d, result)
+        t.pop()
+
+
+# ------------------------------------------------------------------ GenericJoin algorithm
+
+def generic_join(rels):
+    d = [None]
+    for i in range(10):
+        d.append(build_index(rels[i]))
+    result = []
+    extend(1, [], d, result)
+    return result
+
 
 def load_R(fileName):
     tuples = []
@@ -198,5 +272,10 @@ start = datetime.datetime.now()
 for _ in range(iterations):
     rows = fractional_hypertree_join(query)
 elapsed = (datetime.datetime.now() - start).total_seconds() / iterations
-
 print(f"FHW: {len(rows)} rows, {elapsed} seconds per run")
+
+start = datetime.datetime.now()
+for _ in range(iterations):
+    rows = generic_join(generic_join(copy.deepcopy(full_query)))
+elapsed = (datetime.datetime.now() - start).total_seconds() / iterations
+print(f"GenericJoin: {len(rows)} rows, {elapsed} seconds per run")
