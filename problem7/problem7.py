@@ -246,7 +246,7 @@ def fractional_hypertree_join(query):
     return result
 
 query = list(full_query)
-iterations = 10
+iterations = 1000
 
 start = datetime.datetime.now()
 for _ in range(iterations):
